@@ -74,7 +74,7 @@ export default async function ProjectCaseStudyPage({ params }: Props) {
           </Link>
         </CaseStudyBlock>
         <CaseStudyBlock>
-          <h1 className="font-display text-gradient-brand mt-6 pb-1 text-3xl font-semibold md:text-5xl">
+          <h1 className="font-display text-foreground mt-6 pb-1 text-3xl font-semibold md:text-5xl">
             {tp(`items.${id}.title`)}
           </h1>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">

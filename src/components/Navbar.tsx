@@ -1,7 +1,7 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
-import { Menu, X } from "lucide-react";
+import { Link, usePathname } from "@/i18n/navigation";
+import { Download, Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "motion/react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import LanguageSelector from "./LanguageSelector";
 import ThemeToggle from "./ThemeToggle";
-import { NAV_ITEMS, SOCIAL_LINKS } from "@/config/site";
+import { CV_PATH, NAV_ITEMS, SOCIAL_LINKS } from "@/config/site";
 import { EASE_OUT } from "@/lib/animation";
 import { useActiveSection } from "@/lib/useActiveSection";
 
@@ -23,6 +23,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const reduceMotion = useReducedMotion();
   const active = useActiveSection(NAV_ITEMS.map((item) => item.href.slice(1)));
+  // From lg the home page carries its navigation in the sticky side column
+  // (HeroSectionClient), so the bar is hidden there.
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -69,7 +72,9 @@ export default function Navbar() {
       }
     };
 
-    const desktop = window.matchMedia("(min-width: 80rem)");
+    const desktop = window.matchMedia(
+      isHome ? "(min-width: 64rem)" : "(min-width: 80rem)",
+    );
     const onDesktop = () => {
       if (desktop.matches) setIsOpen(false);
     };
@@ -81,13 +86,14 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onDesktop);
     };
-  }, [isOpen]);
+  }, [isOpen, isHome]);
 
   return (
     <>
       <m.header
         className={cn(
           "fixed top-0 left-0 right-0 z-50",
+          isHome && "lg:hidden",
           scrolled
             ? "border-b border-border/80 bg-background/85 shadow-sm backdrop-blur-md"
             : "border-b border-transparent bg-background/70 backdrop-blur-sm",
@@ -109,7 +115,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            className="font-display text-gradient-brand text-lg font-semibold tracking-tight transition-opacity hover:opacity-80 md:text-xl"
+            className="font-display text-foreground text-lg font-semibold tracking-tight transition-opacity hover:opacity-80 md:text-xl"
           >
             {t("brand")}
           </Link>
@@ -146,6 +152,15 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <a
+              href={CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+            >
+              <Download size={15} className="text-brand" aria-hidden />
+              {t("resume")}
+            </a>
             <div className="ml-2 h-6 w-px bg-border" aria-hidden />
             <div className="flex items-center gap-0.5 pl-1">
               {SOCIAL_LINKS.map((social) => (
@@ -229,6 +244,19 @@ export default function Navbar() {
                     );
                   })}
                 </ul>
+                <a
+                  href={CV_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="btn btn-primary btn-sm mt-4 w-full"
+                >
+                  <Download
+                    className="btn-icon btn-icon-down h-4 w-4"
+                    aria-hidden
+                  />
+                  {t("resume")}
+                </a>
                 <div className="mt-6 flex justify-center gap-4 border-t border-border pt-6">
                   {SOCIAL_LINKS.map((social) => (
                     <a
@@ -258,7 +286,10 @@ export default function Navbar() {
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 bg-foreground/20 backdrop-blur-[2px] xl:hidden"
+            className={cn(
+              "fixed inset-0 z-30 bg-foreground/20 backdrop-blur-[2px] xl:hidden",
+              isHome && "lg:hidden",
+            )}
             aria-hidden
             onClick={() => setIsOpen(false)}
           />

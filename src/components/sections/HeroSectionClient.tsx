@@ -1,33 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useScroll, useTransform } from "motion/react";
-import { useReducedMotion } from "@/lib/useReducedMotion";
-import * as m from "motion/react-m";
 import Link from "next/link";
-import { useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowRight, Download } from "lucide-react";
-import { CV_PATH, SECTION_IDS, SOCIAL_LINKS } from "@/config/site";
-import { RotatingWords, Typewriter } from "@/components/ui/AnimatedText";
-
-/** Commands shown in the hero terminal; they describe how this site runs */
-const TERMINAL_LINES = [
-  "$ kubectl get pods -n portfolio-web",
-  "portfolio-web-6d9f8c   1/1   Running",
-  "$ argocd app get portfolio-web",
-  "Sync Status:    Synced",
-  "Health Status:  Healthy",
-  "$ terraform plan",
-  "No changes. Infrastructure is up-to-date.",
-] as const;
+import LanguageSelector from "@/components/LanguageSelector";
+import ThemeToggle from "@/components/ThemeToggle";
+import { CV_PATH, NAV_ITEMS, SECTION_IDS, SOCIAL_LINKS } from "@/config/site";
+import { useActiveSection } from "@/lib/useActiveSection";
+import { cn } from "@/lib/utils";
 
 export type HeroContent = {
   brand: string;
   eyebrow: string;
   title: string;
-  focusPrefix: string;
-  focus: string[];
-  description: string;
   availability: string;
   ctaProjects: string;
   ctaContact: string;
@@ -35,207 +22,178 @@ export type HeroContent = {
   photoAlt: string;
 };
 
-// The hero rises in with a CSS animation (.hero-rise in globals.css), not with
-// motion: CSS runs before hydration, so the text and the photo, the LCP
-// candidates, paint right away instead of waiting for JavaScript. The keyframes
-// use the translate and scale properties, so they do not fight the parallax
-// that motion writes to transform.
-const heroEntrance = (delay: number, duration = 0.45, shift = 18, scale = 1) =>
-  ({
-    "--hero-delay": `${delay}s`,
-    "--hero-duration": `${duration}s`,
-    "--hero-shift": `${shift}px`,
-    "--hero-scale": scale,
-  }) as CSSProperties;
+/** Sections listed in the side navigation; Home is the column itself */
+const SIDE_NAV = NAV_ITEMS.filter(
+  (item) => item.href !== `#${SECTION_IDS.home}`,
+);
 
-/** Staggered entrance for the copy column, one slot per line */
-const heroDelay = (slot: number) => heroEntrance(0.05 + slot * 0.09);
+// The column rises in with a CSS animation (.hero-rise in globals.css), not
+// with motion: CSS runs before hydration, so the name and the photo, the LCP
+// candidates, paint right away instead of waiting for JavaScript.
+const heroDelay = (slot: number) =>
+  ({ "--hero-delay": `${0.05 + slot * 0.07}s` }) as CSSProperties;
 
 type HeroSectionClientProps = {
   content: HeroContent;
+  /** Id of the first right-column block; while it is in view no item is highlighted */
+  overviewId: string;
 };
 
-export default function HeroSectionClient({ content }: HeroSectionClientProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const photoY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, reduceMotion ? 0 : 40],
-  );
-  const copyY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, reduceMotion ? 0 : 24],
-  );
-  const copyOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.7],
-    [1, reduceMotion ? 1 : 0.7],
-  );
+/**
+ * Home page identity column. From lg it sticks to the viewport next to the
+ * scrolling sections and carries the section navigation (the top navbar is
+ * hidden on the home page there). Below lg it is the top of the page.
+ */
+export default function HeroSectionClient({
+  content,
+  overviewId,
+}: HeroSectionClientProps) {
+  const tNav = useTranslations("Common.nav");
+  const tA11y = useTranslations("Common.a11y");
+  const active = useActiveSection([
+    overviewId,
+    ...SIDE_NAV.map((item) => item.href.slice(1)),
+  ]);
 
   return (
     <section
-      ref={sectionRef}
       id={SECTION_IDS.home}
-      className="relative flex items-center py-10 sm:py-14 lg:min-h-[min(100dvh,880px)] lg:py-24"
+      className="flex scroll-mt-24 flex-col pb-10 pt-8 sm:pt-12 lg:sticky lg:top-0 lg:h-dvh lg:justify-between lg:py-14 xl:py-16 lg:[@media(max-height:640px)]:static lg:[@media(max-height:640px)]:h-auto lg:[@media(max-height:760px)]:py-10"
     >
-      {/*
-        One grid, three items. Below lg they stack as photo, copy, terminal so
-        the headline stays near the top of a phone. From lg the copy fills the
-        left column and the photo and terminal share the right one, so the
-        terminal can overlap the photo but never the text.
-      */}
-      <div className="section-shell grid w-full items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-x-12 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-x-16">
-        <m.div
-          style={{ y: copyY, opacity: copyOpacity }}
-          className="order-2 flex w-full max-w-2xl flex-col items-center justify-self-center text-center lg:order-none lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:items-start lg:justify-self-start lg:text-left"
-        >
-          <div className="flex w-full flex-col items-center lg:items-start">
-            <p
-              style={heroDelay(0)}
-              className="hero-rise mb-5 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand-subtle px-3.5 py-1.5 text-xs font-medium text-brand sm:mb-6"
-            >
-              <span className="relative flex h-2 w-2" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-50" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-green" />
-              </span>
-              {content.availability}
-            </p>
-            <p
-              className="hero-rise section-label mb-3 sm:mb-4"
-              style={heroDelay(1)}
-            >
-              {content.eyebrow}
-            </p>
-            <p
-              style={heroDelay(2)}
-              className="hero-rise font-display text-gradient-brand pb-1 text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl"
-            >
-              {content.brand}
-            </p>
-            <h1
-              style={heroDelay(3)}
-              className="hero-rise mt-3 font-display text-2xl font-semibold text-foreground sm:mt-4 sm:text-3xl md:text-4xl"
-            >
-              {content.title}
-            </h1>
-            <p
-              style={heroDelay(4)}
-              className="hero-rise mt-4 font-display text-lg font-medium text-text-secondary sm:text-xl"
-            >
-              {content.focusPrefix}{" "}
-              <RotatingWords
-                words={content.focus}
-                className="font-semibold text-brand"
-              />
-            </p>
-            <p
-              style={heroDelay(5)}
-              className="hero-rise mt-5 text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg"
-            >
-              {content.description}
-            </p>
-
-            <div
-              style={heroDelay(6)}
-              className="hero-rise mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row"
-            >
-              <Link
-                href={`#${SECTION_IDS.projects}`}
-                className="btn btn-primary"
-              >
-                {content.ctaProjects}
-                <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href={`#${SECTION_IDS.contact}`}
-                className="btn btn-outline"
-              >
-                {content.ctaContact}
-              </Link>
-              <a
-                href={CV_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline"
-              >
-                <Download
-                  className="btn-icon btn-icon-down h-4 w-4"
-                  aria-hidden
-                />
-                {content.ctaResume}
-              </a>
-            </div>
-
-            <ul
-              style={heroDelay(7)}
-              className="hero-rise mt-6 flex items-center gap-2 sm:mt-8"
-            >
-              {SOCIAL_LINKS.map((social) => (
-                <li key={social.href}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex rounded-xl border border-transparent p-2.5 text-muted-foreground transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:bg-brand-subtle hover:text-brand"
-                    aria-label={social.label}
-                  >
-                    <social.icon size={20} strokeWidth={1.75} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </m.div>
-
-        <m.div
-          style={{ y: photoY, ...heroEntrance(0.15, 0.7, 16, 0.94) }}
-          className="hero-rise relative order-1 justify-self-center lg:order-none lg:col-start-2 lg:row-start-1 lg:self-end lg:justify-self-end"
-        >
-          <m.div
-            className="absolute -inset-4 rounded-[2.25rem] bg-gradient-to-br from-brand/30 via-brand-light/15 to-transparent blur-2xl"
-            aria-hidden
-            animate={
-              reduceMotion
-                ? undefined
-                : { opacity: [0.5, 0.85, 0.5], scale: [1, 1.04, 1] }
-            }
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <div className="relative aspect-[779/1280] w-36 overflow-hidden rounded-2xl border border-brand/20 bg-surface shadow-xl sm:w-44 sm:rounded-3xl lg:w-64">
+      <div>
+        <div className="flex items-center gap-4">
+          <div
+            style={heroDelay(0)}
+            className="hero-rise relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-border bg-surface"
+          >
             <Image
               src="/avatar.jpg"
               alt={content.photoAlt}
               fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 256px, (min-width: 640px) 176px, 144px"
+              className="object-cover object-top"
+              sizes="64px"
               priority
               fetchPriority="high"
             />
           </div>
-        </m.div>
-
-        <m.div
-          style={{ y: photoY, ...heroEntrance(0.5, 0.6, 24) }}
-          className="hero-rise relative z-10 order-3 hidden w-full max-w-sm justify-self-center overflow-hidden rounded-xl border border-border bg-surface-elevated/90 shadow-2xl backdrop-blur-md sm:block lg:order-none lg:col-start-2 lg:row-start-2 lg:-mt-14 lg:max-w-none lg:self-start lg:justify-self-end"
-        >
-          <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-accent-orange" />
-            <span className="h-2.5 w-2.5 rounded-full bg-accent-green" />
-            <span className="ml-2 font-mono text-[11px] text-text-muted">
-              ~/portfolio
-            </span>
+          <div style={heroDelay(1)} className="hero-rise min-w-0">
+            <p className="font-display text-4xl font-semibold tracking-tight text-foreground xl:text-[2.75rem] xl:leading-tight">
+              {content.brand}
+            </p>
+            <p className="mt-1.5 font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand">
+              {content.eyebrow}
+            </p>
           </div>
-          <pre className="min-h-[10.5rem] px-4 py-3 text-left font-mono text-[11.5px] leading-relaxed text-text-secondary">
-            <Typewriter lines={TERMINAL_LINES} />
-          </pre>
-        </m.div>
+        </div>
+
+        <h1
+          style={heroDelay(2)}
+          className="hero-rise mt-6 max-w-md font-display text-xl font-semibold leading-snug text-text-secondary xl:text-2xl"
+        >
+          {content.title}
+        </h1>
+        <p
+          style={heroDelay(3)}
+          className="hero-rise mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated/70 px-3 py-1 text-xs font-medium text-text-secondary"
+        >
+          <span className="h-2 w-2 rounded-full bg-accent-green" aria-hidden />
+          {content.availability}
+        </p>
+
+        <nav
+          aria-label={tA11y("primaryNav")}
+          style={heroDelay(4)}
+          className="hero-rise mt-10 hidden lg:block lg:[@media(max-height:760px)]:mt-6"
+        >
+          <ul className="flex flex-col">
+            {SIDE_NAV.map((item) => {
+              const isActive = active === item.href.slice(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className="group flex w-fit items-center gap-4 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "h-px transition-all duration-300 group-hover:w-14 group-hover:bg-foreground motion-reduce:transition-none",
+                        isActive ? "w-14 bg-brand" : "w-7 bg-text-muted",
+                      )}
+                    />
+                    <span
+                      className={cn(
+                        "text-xs font-semibold uppercase tracking-[0.18em] transition-colors group-hover:text-foreground",
+                        isActive ? "text-brand" : "text-text-muted",
+                      )}
+                    >
+                      {tNav(item.labelKey)}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div
+          style={heroDelay(5)}
+          className="hero-rise mt-8 lg:mt-10 lg:[@media(max-height:760px)]:mt-6"
+        >
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`#${SECTION_IDS.projects}`}
+              className="btn btn-primary btn-sm"
+            >
+              {content.ctaProjects}
+              <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              href={`#${SECTION_IDS.contact}`}
+              className="btn btn-outline btn-sm"
+            >
+              {content.ctaContact}
+            </Link>
+            <a
+              href={CV_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline btn-sm"
+            >
+              <Download
+                className="btn-icon btn-icon-down h-4 w-4"
+                aria-hidden
+              />
+              {content.ctaResume}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style={heroDelay(6)} className="hero-rise mt-8">
+        <div className="flex items-center gap-1">
+          <ul className="flex items-center gap-1">
+            {SOCIAL_LINKS.map((social) => (
+              <li key={social.href}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex rounded-lg p-2.5 text-muted-foreground transition-colors hover:bg-surface hover:text-brand"
+                  aria-label={social.label}
+                >
+                  <social.icon size={20} strokeWidth={1.75} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          {/* Below lg the top navbar carries these */}
+          <div className="ml-2 hidden items-center gap-1 border-l border-border pl-3 lg:flex">
+            <LanguageSelector placement="up" />
+            <ThemeToggle />
+          </div>
+        </div>
       </div>
     </section>
   );

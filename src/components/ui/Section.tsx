@@ -19,11 +19,12 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "scroll-mt-24 border-t border-border/60 py-20 md:py-28",
+        "scroll-mt-24 border-t border-border/60 py-16 md:py-20 lg:scroll-mt-0",
         className,
       )}
     >
-      <div className={cn("section-shell", innerClassName)}>{children}</div>
+      {/* Width comes from the home page column (see page.tsx) */}
+      <div className={innerClassName}>{children}</div>
     </section>
   );
 }

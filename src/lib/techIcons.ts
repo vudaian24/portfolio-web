@@ -89,6 +89,8 @@ export const TAG_ICONS = {
   Jenkins: ["jenkins"],
   LocalStack: ["localstack"],
   "Amazon EKS": ["awsEks"],
+  // No ELB icon in public/icons/aws; the chip shows the label only
+  ALB: [],
   "Argo CD": ["argo"],
   "Aurora PostgreSQL": ["awsAurora"],
   "AWS Bedrock": ["awsBedrock"],
@@ -96,8 +98,10 @@ export const TAG_ICONS = {
   Cloudflare: ["cloudflare"],
   Docker: ["docker"],
   "ECS Fargate": ["awsEcs", "awsFargate"],
+  ECR: ["awsEcr"],
   EKS: ["awsEks"],
   ElastiCache: ["awsElasticache"],
+  EventBridge: ["awsEventbridge"],
   "External Secrets": ["externalSecrets"],
   Gemini: ["gemini"],
   "GitHub Actions": ["githubActions"],
@@ -110,6 +114,7 @@ export const TAG_ICONS = {
   Prometheus: ["prometheus"],
   SonarQube: ["sonarqube"],
   "SQS / SES": ["awsSqs", "awsSes"],
+  SSM: ["awsSystemsManager"],
   Terraform: ["terraform"],
 } as const satisfies Record<string, readonly TechIconId[]>;
 

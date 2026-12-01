@@ -55,7 +55,7 @@ export default function ProjectsSectionClient({
         description={content.description}
       />
 
-      <div className="mt-14 flex flex-col gap-8">
+      <div className="mt-12 flex flex-col gap-8">
         {content.items.map((project, index) => (
           <m.article
             key={project.id}
@@ -65,7 +65,7 @@ export default function ProjectsSectionClient({
             whileInView="visible"
             viewport={{ once: true, amount: 0.12 }}
             variants={entryVariants}
-            className="card-glow group scroll-mt-28 overflow-hidden p-6 md:p-10"
+            className="card-glow group scroll-mt-28 overflow-hidden p-6 md:p-8"
           >
             <div
               className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand-strong via-brand to-brand-light transition-transform duration-500 group-hover:scale-x-100"
@@ -74,13 +74,13 @@ export default function ProjectsSectionClient({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex max-w-3xl gap-4 md:gap-6">
                 <span
-                  className="font-display text-gradient-brand hidden text-4xl font-semibold leading-none sm:block md:text-5xl"
+                  className="font-display text-brand/70 hidden text-4xl font-semibold leading-none sm:block"
                   aria-hidden
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl font-semibold text-foreground transition-colors duration-300 group-hover:text-brand md:text-3xl">
+                  <h3 className="font-display text-2xl font-semibold text-foreground transition-colors duration-300 group-hover:text-brand">
                     {project.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground md:text-base">

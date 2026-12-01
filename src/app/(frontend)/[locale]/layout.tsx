@@ -12,7 +12,6 @@ import {
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import BackToTopButton from "@/components/BackToTopButton";
 import ScrollProgress from "@/components/ScrollProgress";
 import ThemeProvider from "@/components/ThemeProvider";
@@ -121,23 +120,15 @@ export default async function LocaleLayout({ params, children }: LayoutProps) {
                 {t("skipToContent")}
               </a>
               <div className="relative min-h-screen">
-                <div
-                  className="pointer-events-none fixed inset-0 z-0 opacity-40"
-                  aria-hidden
-                >
-                  <div className="absolute -left-1/4 top-0 h-[min(70vh,520px)] w-[min(70vw,520px)] rounded-full bg-brand/25 blur-3xl" />
-                  <div className="absolute bottom-0 right-0 h-[min(50vh,400px)] w-[min(60vw,480px)] rounded-full bg-brand-light/20 blur-3xl" />
-                </div>
                 <ScrollProgress />
                 <Navbar />
                 <main
                   id="main-content"
                   tabIndex={-1}
-                  className="relative z-10 pt-[4.5rem] outline-none md:pt-24"
+                  className="relative z-10 pt-[4.5rem] outline-none md:pt-24 lg:has-[[data-split-layout]]:pt-0"
                 >
                   {children}
                 </main>
-                <Footer />
                 <BackToTopButton />
               </div>
             </MotionProvider>

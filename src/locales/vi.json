@@ -52,7 +52,7 @@
         "Pipeline CI/CD",
         "GitOps & Argo CD"
       ],
-      "description": "DevOps engineer với 2+ năm triển khai và vận hành workload container trên AWS (ECS Fargate, EKS). Mình từng chịu trách nhiệm chính hạ tầng của một nền tảng đặt lịch nhiều phòng khám, hỗ trợ release một dịch vụ AI production trên EKS, và làm việc trực tiếp với product owner nước ngoài bằng tiếng Anh.",
+      "description": "DevOps Engineer với 2+ năm xây dựng hạ tầng AWS bằng Terraform (Infrastructure as Code) và triển khai workload container trên ECS Fargate và EKS. Mình vận hành nền tảng EKS tự xây với GitOps (Argo CD, Helm), IaC được kiểm tra bằng Trivy và rollback release tự động, đồng thời hỗ trợ release dịch vụ AI dùng LLM trên EKS.",
       "availability": "Sẵn sàng cho vị trí DevOps / Platform",
       "ctaProjects": "Xem dự án",
       "ctaContact": "Liên hệ",
@@ -62,7 +62,7 @@
     "AboutSection": {
       "eyebrow": "Giới thiệu",
       "title": "Về mình",
-      "description": "DevOps engineer với 2+ năm kinh nghiệm triển khai và vận hành workload container trên AWS (ECS Fargate, EKS). Mình từng chịu trách nhiệm chính hạ tầng của một nền tảng AWS nhiều phòng khám, mỗi phòng khám một môi trường — 151 resource Terraform trong 22 module, rollout container cuốn chiếu, migration database có kiểm soát và scaling theo lịch giảm ~64% giờ chạy compute dev. Mình xây dựng pipeline GitHub Actions, từng duy trì Jenkins và hỗ trợ release dịch vụ AI dùng LLM trên EKS (Argo CD, Helm).",
+      "description": "DevOps Engineer với 2+ năm xây dựng hạ tầng AWS bằng Terraform (Infrastructure as Code) và triển khai workload container trên ECS Fargate và EKS. Chịu trách nhiệm chính hạ tầng của một nền tảng AWS nhiều phòng khám, mỗi phòng khám một môi trường (151 resource Terraform, 22 module), gồm edge CloudFront + WAF, rolling deploy container, migration database có kiểm soát và scaling theo lịch giúp giảm ~64% giờ chạy compute dev. Vận hành nền tảng EKS tự xây với GitOps (Argo CD, Helm), IaC được kiểm tra bằng Trivy và rollback release tự động; hỗ trợ release dịch vụ AI dùng LLM trên EKS.",
       "cta": "Xem các dự án",
       "skillsTitle": "Kỹ năng",
       "stats": [
@@ -79,36 +79,34 @@
           "label": "Helm chart chạy qua GitOps với Argo CD"
         },
         {
-          "value": "19",
-          "label": "bản ghi quyết định kiến trúc (ADR)"
+          "value": "~64%",
+          "label": "giờ chạy compute dev giảm nhờ scaling ECS theo giờ làm việc"
         }
       ],
       "groups": {
-        "containers": "Container & Orchestration",
-        "cicd": "CI/CD",
-        "iac": "Infrastructure as Code & Scripting",
         "cloud": "Cloud (AWS) & Edge",
+        "iac": "Infrastructure as Code (IaC) & Scripting",
+        "containers": "Containers & GitOps",
+        "cicd": "CI/CD & DevSecOps",
         "linux": "Linux & Web Servers",
         "observability": "Monitoring & Observability",
         "data": "Cơ sở dữ liệu",
-        "dev": "Phát triển"
+        "dev": "Phát triển",
+        "ai": "AI-assisted Engineering"
       },
       "skills": {
         "kubernetes": "Kubernetes",
         "helm": "Helm",
-        "argocd": "Argo CD",
-        "docker": "Docker (BuildKit)",
-        "compose": "Docker Compose",
+        "argocd": "GitOps (Argo CD)",
+        "docker": "Docker (BuildKit, Compose)",
         "externalSecrets": "External Secrets",
         "githubActions": "GitHub Actions",
-        "jenkins": "Jenkins",
         "liquibase": "Liquibase",
         "terraform": "Terraform",
         "bash": "Bash",
         "python": "Python",
-        "tflintTrivy": "TFLint / Trivy",
+        "tflintTrivy": "Trivy / TFLint",
         "eks": "EKS",
-        "ecr": "ECR",
         "ecsFargate": "ECS Fargate",
         "vpc": "VPC",
         "aurora": "Aurora",
@@ -117,15 +115,14 @@
         "sqsSes": "SQS / SES",
         "iam": "IAM",
         "secretsManager": "Secrets Manager",
-        "ssm": "SSM Parameter Store",
         "lambda": "Lambda / EventBridge",
         "cloudflare": "Cloudflare",
         "linux": "Linux",
         "systemd": "systemd",
         "nginx": "Nginx",
         "prometheus": "Prometheus",
-        "grafana": "Grafana Cloud",
-        "cloudwatch": "CloudWatch",
+        "grafana": "Grafana",
+        "cloudwatch": "CloudWatch (Logs, Alarms)",
         "postgresql": "PostgreSQL",
         "mysql": "MySQL",
         "mongodb": "MongoDB",
@@ -133,7 +130,9 @@
         "sonarqube": "SonarQube",
         "oidcPodIdentity": "OIDC / Pod Identity",
         "typescript": "TypeScript",
-        "nodejs": "Node.js / NestJS"
+        "nodejs": "Node.js / NestJS",
+        "claudeCode": "Claude Code",
+        "cursor": "Cursor"
       }
     },
     "ContactSection": {
@@ -161,12 +160,6 @@
       },
       "note": "Thông tin chỉ dùng để phản hồi (không spam)."
     },
-    "ResumeSection": {
-      "eyebrow": "CV",
-      "title": "CV DevOps",
-      "description": "Kinh nghiệm, dự án hạ tầng và kỹ năng trong hai trang, khớp với nội dung trang này.",
-      "button": "Tải CV"
-    },
     "ExperienceSection": {
       "eyebrow": "Kinh nghiệm",
       "title": "Hành trình làm việc",
@@ -182,11 +175,10 @@
             "date": "10/2024"
           },
           "bullets": [
-            "Thực hiện công việc DevOps và hạ tầng cho ba sản phẩm — chịu trách nhiệm chính về hạ tầng và pipeline triển khai của một nền tảng đặt lịch nhiều phòng khám cho khách hàng, đồng thời hỗ trợ release và môi trường cho Kotae (SaaS AI chatbot của Tokyo Techies, được biệt phái) và StarLive (streaming thời gian thực, dự án khách hàng nhiều vendor) trong các team 5–15 người, làm việc trực tiếp bằng tiếng Anh với product owner nước ngoài.",
-            "Xây dựng pipeline triển khai trên GitHub Actions và duy trì các pipeline Jenkinsfile sẵn có trên Jenkins; ở StarLive, chuyển app admin sang monorepo Turborepo, tối ưu Docker build bằng BuildKit cache mount, thống nhất Node 24 và thêm SonarQube vào CI.",
-            "Thu hẹp khác biệt giữa môi trường local, CI và production của nền tảng đặt lịch phòng khám — thay MinIO bằng LocalStack để test dùng cùng S3 API với dịch vụ đã triển khai.",
-            "Viết script Bash tự động hóa triển khai, migration và cấp phát môi trường.",
-            "Viết README Terraform và hướng dẫn onboarding phòng khám mới, dùng để cấp phát từng môi trường khách hàng."
+            "Chịu trách nhiệm chính về hạ tầng và pipeline triển khai của một nền tảng đặt lịch nhiều phòng khám cho khách hàng; hỗ trợ release và môi trường cho Kotae (SaaS AI chatbot của Tokyo Techies, biệt phái) và StarLive (streaming thời gian thực, dự án khách hàng nhiều vendor). Làm việc trong các team 5–15 người, trao đổi trực tiếp bằng tiếng Anh với product owner nước ngoài.",
+            "Chuyển app admin của StarLive sang monorepo Turborepo với các package config TypeScript và ESLint dùng chung, cấu hình lại SonarQube cho cấu trúc monorepo, nâng CI matrix và engine lên Node 24, và loại file .env khỏi Docker build context.",
+            "Thay MinIO bằng LocalStack trên nền tảng đặt lịch phòng khám để test ở local và CI dùng cùng S3 API với production, thu hẹp khác biệt giữa các môi trường.",
+            "Viết script Bash cho triển khai và migration; viết tài liệu cấp phát theo phòng khám (README Terraform, hướng dẫn onboarding phòng khám mới)."
           ]
         },
         "softwareIntern": {
@@ -194,8 +186,9 @@
           "company": "Tokyo Tech Lab Viet Nam",
           "period": "01/2024 — 10/2024",
           "bullets": [
-            "Xây dựng Gitman, công cụ quản lý repository Git nội bộ, cùng nhóm thực tập sinh, từ commit đầu tiên đến khi phát hành toàn công ty — giao diện Vue.js và TypeScript trên API Nest.js và MongoDB.",
-            "Phát triển tính năng workflow bằng Vue 3 và TypeScript cho nền tảng HRM production dùng toàn công ty; trong những tháng cuối kỳ thực tập chuyển sang sản phẩm Kotae (biệt phái sang Tokyo Techies) và được lên Software Engineer sau chín tháng."
+            "Xây dựng Gitman, công cụ quản lý repository Git nội bộ, cùng nhóm thực tập sinh từ commit đầu tiên đến khi phát hành toàn công ty (giao diện Vue.js và TypeScript, API NestJS và MongoDB).",
+            "Phát triển tính năng workflow bằng Vue 3 và TypeScript cho nền tảng HRM production dùng toàn công ty.",
+            "Tham gia sản phẩm Kotae (biệt phái sang Tokyo Techies) trong những tháng cuối kỳ thực tập; được lên Software Engineer sau chín tháng."
           ]
         }
       }
@@ -204,7 +197,7 @@
       "eyebrow": "Học vấn",
       "title": "Học vấn",
       "description": "Nền tảng đào tạo phía sau công việc.",
-      "school": "Đại học Đại Nam",
+      "school": "Trường Đại học Đại Nam",
       "degree": "Cử nhân Công nghệ Thông tin",
       "meta": "GPA 3.58 / 4.0 · 2020 – 2024"
     },
@@ -233,27 +226,15 @@
           "title": "ERC Booking System",
           "period": "03/2026 – 06/2026",
           "role": "DevOps Engineer / Backend Developer",
-          "team": "Tokyo Tech Lab · team 5 người",
-          "summary": "Nền tảng đặt lịch phòng khám, thiết kế cô lập theo từng tenant; chịu trách nhiệm chính về hạ tầng và CI/CD.",
+          "team": "Tokyo Tech Lab (sản phẩm khách hàng) · team 5 người",
+          "summary": "Nền tảng đặt lịch phòng khám, mỗi phòng khám một môi trường AWS riêng.",
           "bullets": [
             "Chịu trách nhiệm chính codebase Terraform (151 resource, 22 module tái sử dụng): viết các module bastion, migration task, scaling theo giờ làm việc, GitHub Actions IAM, Route 53, S3 frontend, SES SMTP và template theo phòng khám để mỗi phòng khám có môi trường production riêng.",
-            "Khóa ALB sau CloudFront + WAF, phục vụ S3 private qua OAC và signed URL; giảm ~64% giờ chạy compute dev bằng scaling ECS theo giờ làm việc (60/168 giờ mỗi tuần) và không dùng NAT gateway.",
-            "Xây dựng pipeline rollout GitHub Actions: patch ECS task definition, rolling deploy API/worker (giữ 100% task healthy), dọn revision cũ, build chọn lọc theo đường dẫn, và release frontend lên S3 + CloudFront với asset hash immutable.",
-            "Xây dựng pipeline migration Liquibase gắn theo nhánh, chạy dưới dạng ECS Fargate task một lần cho mỗi môi trường và tự tạo link CloudWatch Logs để truy vết lỗi."
-          ]
-        },
-        "kotae": {
-          "title": "Kotae",
-          "period": "08/2024 – Hiện tại",
-          "role": "Full-Stack Engineer (release support)",
-          "team": "Tokyo Techies (công ty anh em, được biệt phái) · team 14 người",
-          "summary": "Chatbot AI chăm sóc khách hàng cho doanh nghiệp nhỏ, dùng RAG, chạy trên EKS.",
-          "bullets": [
-            "Thực hiện 21 lần deploy môi trường development cho các service frontend, backend và landing (11/2024 – 01/2026) qua pipeline GitHub Actions sang Argo CD + Helm của team trên EKS.",
-            "Chẩn đoán lỗi crawler trên cluster development từ log worker pod (timeout điều hướng khi nhiều pod chạy đồng thời) và tăng timeout điều hướng của crawler.",
-            "Dựng thử stack Firecrawl tự host bằng Docker Compose (6 service gồm Playwright, Redis, RabbitMQ) có giới hạn bộ nhớ, health check và profile; giảm số trang crawl đồng thời từ 10 xuống 3.",
-            "Mở rộng ingestion website cho RAG: khám phá URL từ sitemap.xml và OCR chữ trong ảnh khi crawl, phát hành sau feature flag.",
-            "Gia cố luồng ingestion RAG chống SSRF bằng kiểm tra IP private và redirect quanh crawler."
+            "Giảm ~64% giờ chạy compute dev nhờ scaling ECS theo giờ làm việc và không dùng NAT gateway.",
+            "Khóa ALB sau CloudFront và WAF (managed rules), phục vụ media S3 private qua OAC và signed URL.",
+            "Gia cố image API, worker và migration (multi-stage, chỉ dependency production, non-root, health check, graceful shutdown) và cấp quyền deploy cho CI theo least privilege (backend: ECR/ECS; frontend: S3/CloudFront).",
+            "Xây dựng pipeline rollout GitHub Actions: patch ECS task definition, rolling deploy API/worker không giảm số task đang phục vụ, dọn revision cũ, build chọn lọc theo đường dẫn, và release frontend lên S3 + CloudFront với asset hash immutable.",
+            "Thiết lập pipeline migration Liquibase chỉ chạy từ nhánh được phép, chạy dưới dạng ECS Fargate task một lần cho mỗi môi trường và tự tạo link CloudWatch Logs để truy vết lỗi."
           ]
         },
         "portfolio": {
@@ -261,32 +242,31 @@
           "period": "09/2025 – Hiện tại",
           "role": "Kỹ sư duy nhất — hạ tầng, GitOps, pipeline release và ứng dụng",
           "team": "Dự án cá nhân",
-          "summary": "Website cá nhân hoạt động từ 09/2025, chuyển từ VPS tự host sang cụm EKS một node sau Cloudflare năm 2026 (không HA; tắt theo lịch vào ban đêm và Chủ nhật để tiết kiệm chi phí), xây dựng trên ba repository public.",
+          "summary": "Website cá nhân chạy từ 09/2025, chuyển từ VPS sang EKS một node sau Cloudflare năm 2026 (không HA; tắt đêm và Chủ nhật).",
           "bullets": [
             "Cấp phát AWS và Cloudflare bằng Terraform (67 khối resource, 6 module): VPC, EKS với API private qua Session Manager, Pod Identity, ECR và security group chỉ nhận traffic từ Cloudflare cho ALB do controller tạo; CI chạy TFLint và Trivy, action pin theo SHA.",
             "Vận hành cluster theo GitOps: Argo CD ApplicationSet triển khai 5 Helm chart (Argo CD, Load Balancer Controller, External Secrets, Prometheus, ứng dụng kèm HPA), kiểm tra bằng kubeconform.",
-            "Tự động hóa release bằng GitHub Actions: OIDC vào AWS, image gắn tag SHA trong ECR có bước phê duyệt, commit tag vào GitOps, rồi kiểm tra phiên bản, smoke test và khôi phục tag đã xác nhận gần nhất khi lỗi.",
-            "Đẩy 119 metric Prometheus đã lọc lên 18 dashboard Grafana Cloud upstream, kèm alarm CloudWatch khi node down và khi scheduler lỗi — scheduler tắt node ban đêm (EventBridge + Lambda Python, reconcile mỗi 15 phút) giảm một nửa giờ chạy node (84/168 giờ mỗi tuần)."
+            "Tự động hóa release bằng GitHub Actions: OIDC vào AWS, image gắn tag SHA trong ECR có bước phê duyệt, commit tag vào GitOps, rồi kiểm tra phiên bản, smoke test và khôi phục tag đã xác nhận khi lỗi; 21 lần deploy trong ba tuần đầu, một lần tự rollback.",
+            "Xử lý Argo CD controller bị OOMKilled khi sync Helm bằng cách tăng memory limit và tinh chỉnh Go runtime; giúp rollout không rớt request nhờ ALB readiness gate và preStop hook.",
+            "Đưa monitoring vừa free tier Grafana Cloud bằng cách chỉ remote-write 119 metric của 18 dashboard upstream (ít hơn ~88% series); thêm alarm CloudWatch khi node down và khi scheduler lỗi.",
+            "Giảm một nửa giờ chạy node bằng scheduler tắt node ban đêm và Chủ nhật (EventBridge + Lambda Python), không phát sinh chi phí."
+          ]
+        },
+        "kotae": {
+          "title": "Kotae",
+          "period": "08/2024 – Hiện tại",
+          "role": "Full-Stack Engineer (release support)",
+          "team": "Tokyo Techies (công ty anh em, biệt phái) · team 14 người",
+          "summary": "Chatbot AI chăm sóc khách hàng cho doanh nghiệp nhỏ, dùng RAG, chạy trên EKS.",
+          "bullets": [
+            "Thực hiện 21 lần deploy môi trường development cho các service frontend, backend và landing (11/2024 – 01/2026) qua pipeline GitHub Actions sang Argo CD + Helm của team trên EKS.",
+            "Chẩn đoán lỗi crawler trên cluster development từ log worker pod (timeout điều hướng khi nhiều pod chạy đồng thời) và tăng timeout điều hướng của crawler.",
+            "Dựng thử stack Firecrawl tự host bằng Docker Compose (Playwright, Redis, RabbitMQ) có giới hạn bộ nhớ, health check và profile; giảm số trang crawl đồng thời.",
+            "Mở rộng ingestion website cho RAG: lấy URL từ sitemap.xml, OCR chữ trong ảnh (qua feature flag).",
+            "Bảo vệ luồng ingestion RAG trước SSRF bằng kiểm tra IP private và redirect quanh crawler."
           ]
         }
       }
-    }
-  },
-  "footer": {
-    "brand": "Đại An",
-    "about": "DevOps engineer xây dựng và vận hành hạ tầng cloud, nền tảng Kubernetes và pipeline delivery.",
-    "builtWith": "Chạy trên Amazon EKS phía sau Cloudflare",
-    "links": {
-      "title": "Liên kết",
-      "about": "Giới thiệu",
-      "experience": "Kinh nghiệm",
-      "projects": "Dự án",
-      "education": "Học vấn",
-      "contact": "Liên hệ",
-      "resume": "CV"
-    },
-    "socials": {
-      "title": "Kết nối"
     }
   }
 }

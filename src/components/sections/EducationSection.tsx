@@ -14,8 +14,8 @@ export default async function EducationSection() {
         title={t("title")}
         description={t("description")}
       />
-      <MotionReveal className="mt-10 max-w-2xl">
-        <div className="card-glow group flex gap-5 p-6 md:p-8">
+      <MotionReveal className="mt-10">
+        <div className="card-glow group flex gap-5 p-6">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-muted text-brand transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
             <GraduationCap className="h-6 w-6" strokeWidth={1.75} aria-hidden />
           </span>

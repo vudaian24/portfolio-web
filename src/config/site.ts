@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Briefcase,
-  FileText,
   GraduationCap,
   History,
   Home,
@@ -21,7 +20,6 @@ export const SECTION_IDS = {
   experience: "experience",
   projects: "projects",
   education: "education",
-  resume: "resume",
   contact: "contact",
 } as const;
 
@@ -45,11 +43,6 @@ export const NAV_ITEMS = [
     href: `#${SECTION_IDS.education}`,
     labelKey: "education" as const,
     icon: GraduationCap,
-  },
-  {
-    href: `#${SECTION_IDS.resume}`,
-    labelKey: "resume" as const,
-    icon: FileText,
   },
   { href: `#${SECTION_IDS.contact}`, labelKey: "contact" as const, icon: Mail },
 ] as const;
@@ -76,36 +69,13 @@ export const SOCIAL_LINKS = [
   label: string;
 }>;
 
+/** Same groups and order as the Skills section of the DevOps CV */
 export const SKILL_GROUPS = [
-  {
-    id: "containers",
-    keys: [
-      "kubernetes",
-      "helm",
-      "argocd",
-      "externalSecrets",
-      "docker",
-      "compose",
-    ],
-  },
-  {
-    id: "cicd",
-    keys: ["githubActions", "jenkins", "liquibase", "sonarqube", "tflintTrivy"],
-  },
-  {
-    id: "iac",
-    keys: ["terraform", "bash", "python"],
-  },
-  {
-    id: "linux",
-    keys: ["linux", "nginx", "systemd"],
-  },
   {
     id: "cloud",
     keys: [
       "ecsFargate",
       "eks",
-      "ecr",
       "vpc",
       "aurora",
       "elasticache",
@@ -115,22 +85,23 @@ export const SKILL_GROUPS = [
       "iam",
       "oidcPodIdentity",
       "secretsManager",
-      "ssm",
       "cloudflare",
     ],
   },
+  { id: "iac", keys: ["terraform", "bash", "python"] },
   {
-    id: "observability",
-    keys: ["prometheus", "grafana", "cloudwatch"],
+    id: "containers",
+    keys: ["kubernetes", "helm", "argocd", "externalSecrets", "docker"],
   },
   {
-    id: "data",
-    keys: ["postgresql", "mysql", "mongodb", "redis"],
+    id: "cicd",
+    keys: ["githubActions", "sonarqube", "tflintTrivy", "liquibase"],
   },
-  {
-    id: "dev",
-    keys: ["typescript", "nodejs"],
-  },
+  { id: "linux", keys: ["linux", "nginx", "systemd"] },
+  { id: "observability", keys: ["prometheus", "grafana", "cloudwatch"] },
+  { id: "data", keys: ["postgresql", "mysql", "mongodb", "redis"] },
+  { id: "dev", keys: ["typescript", "nodejs"] },
+  { id: "ai", keys: ["claudeCode", "cursor"] },
 ] as const;
 
 export type SkillGroupId = (typeof SKILL_GROUPS)[number]["id"];
@@ -143,9 +114,7 @@ export const SKILL_ICONS: Record<SkillKey, readonly TechIconId[]> = {
   argocd: ["argo"],
   externalSecrets: ["externalSecrets"],
   docker: ["docker"],
-  compose: ["docker"],
   githubActions: ["githubActions"],
-  jenkins: ["jenkins"],
   liquibase: ["liquibase"],
   sonarqube: ["sonarqube"],
   tflintTrivy: ["trivy"],
@@ -157,7 +126,6 @@ export const SKILL_ICONS: Record<SkillKey, readonly TechIconId[]> = {
   systemd: ["systemd"],
   ecsFargate: ["awsEcs", "awsFargate"],
   eks: ["awsEks"],
-  ecr: ["awsEcr"],
   vpc: ["awsVpc"],
   aurora: ["awsAurora"],
   elasticache: ["awsElasticache"],
@@ -167,7 +135,6 @@ export const SKILL_ICONS: Record<SkillKey, readonly TechIconId[]> = {
   iam: ["awsIam"],
   oidcPodIdentity: ["awsIam", "awsEks"],
   secretsManager: ["awsSecretsManager"],
-  ssm: ["awsSystemsManager"],
   cloudflare: ["cloudflare"],
   prometheus: ["prometheus"],
   grafana: ["grafana"],
@@ -178,10 +145,13 @@ export const SKILL_ICONS: Record<SkillKey, readonly TechIconId[]> = {
   redis: ["redis"],
   typescript: ["typescript"],
   nodejs: ["nodejs", "nestjs"],
+  // No logos in public/icons for these; the chips show the label only
+  claudeCode: [],
+  cursor: [],
 };
 
 /** Same order as the DevOps CV */
-export const PROJECT_IDS = ["ercBooking", "kotae", "portfolio"] as const;
+export const PROJECT_IDS = ["ercBooking", "portfolio", "kotae"] as const;
 
 export type ProjectId = (typeof PROJECT_IDS)[number];
 
@@ -202,6 +172,7 @@ export type ProjectConfig = {
   tags?: readonly TechTag[];
 };
 
+/** Same order, and the same stack lines, as the Projects section of the DevOps CV */
 export const PROJECTS: readonly ProjectConfig[] = [
   {
     id: "ercBooking",
@@ -213,7 +184,27 @@ export const PROJECTS: readonly ProjectConfig[] = [
       "CloudFront + WAF",
       "SQS / SES",
       "GitHub Actions",
+      "Docker",
       "Liquibase",
+    ],
+  },
+  {
+    id: "portfolio",
+    href: "https://github.com/vudaian24/portfolio-web",
+    external: true,
+    tags: [
+      "Terraform",
+      "Amazon EKS",
+      "ECR",
+      "ALB",
+      "SSM",
+      "Lambda",
+      "EventBridge",
+      "Cloudflare",
+      "Argo CD",
+      "Helm",
+      "Prometheus",
+      "GitHub Actions",
     ],
   },
   {
@@ -230,23 +221,6 @@ export const PROJECTS: readonly ProjectConfig[] = [
       "Argo CD",
       "Helm",
       "GitHub Actions",
-    ],
-  },
-  {
-    id: "portfolio",
-    href: "https://github.com/vudaian24/portfolio-web",
-    external: true,
-    tags: [
-      "Amazon EKS",
-      "Terraform",
-      "Argo CD",
-      "Helm",
-      "Cloudflare",
-      "GitHub Actions",
-      "External Secrets",
-      "Lambda",
-      "Prometheus",
-      "Grafana Cloud",
     ],
   },
 ] as const;
@@ -280,8 +254,8 @@ export const EXPERIENCE_ITEMS: readonly ExperienceConfig[] = [
       "AWS",
       "ECS Fargate",
       "GitHub Actions",
-      "Jenkins",
       "SonarQube",
+      "Docker",
       "LocalStack",
       "Bash",
     ],

@@ -65,18 +65,17 @@ export default function ContactSection() {
   };
 
   return (
-    <Section id={SECTION_IDS.contact} innerClassName="max-w-3xl">
+    <Section id={SECTION_IDS.contact}>
       <MotionReveal>
         <SectionHeader
           eyebrow={t("eyebrow")}
           title={t("title")}
           description={t("description")}
-          align="center"
         />
       </MotionReveal>
 
-      <MotionReveal delay={0.06} className="mt-12">
-        <div className="rounded-3xl border border-brand/20 bg-surface-elevated/70 p-6 shadow-[0_24px_60px_-32px_var(--brand-glow)] backdrop-blur-sm md:p-10">
+      <MotionReveal delay={0.06} className="mt-10">
+        <div className="rounded-3xl border border-brand/20 bg-surface-elevated/70 p-6 shadow-[0_24px_60px_-32px_var(--brand-glow)] backdrop-blur-sm md:p-8">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="space-y-2">
               <label

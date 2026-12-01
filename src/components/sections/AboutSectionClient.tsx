@@ -10,6 +10,7 @@ import {
   Cloud,
   Code,
   Database,
+  Sparkles,
   FileCode2,
   Terminal,
   Workflow,
@@ -31,6 +32,7 @@ const GROUP_ICONS: Record<SkillGroupId, LucideIcon> = {
   observability: Activity,
   data: Database,
   dev: Code,
+  ai: Sparkles,
 };
 
 export type AboutContent = {
@@ -56,95 +58,89 @@ export default function AboutSectionClient({
 }: AboutSectionClientProps) {
   return (
     <Section id={SECTION_IDS.about}>
-      <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <SectionHeader eyebrow={content.eyebrow} title={content.title} />
-          <MotionReveal delay={0.1}>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
-              {content.description}
-            </p>
-          </MotionReveal>
+      <SectionHeader eyebrow={content.eyebrow} title={content.title} />
+      <MotionReveal delay={0.1}>
+        <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
+          {content.description}
+        </p>
+      </MotionReveal>
 
-          <m.dl
-            className="mt-8 grid grid-cols-2 gap-3"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={staggerContainer}
+      <m.dl
+        className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={staggerContainer}
+      >
+        {content.stats.map((stat) => (
+          <m.div
+            key={stat.label}
+            variants={staggerItem}
+            className="flex flex-col bg-surface-elevated p-4 sm:p-5"
           >
-            {content.stats.map((stat) => (
-              <m.div
-                key={stat.label}
-                variants={staggerItem}
-                className="card-glow p-4"
-              >
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-gradient-brand text-3xl font-semibold">
-                  <CountUp value={stat.value} />
-                </dd>
-                <dd className="mt-1 text-xs leading-snug text-text-secondary md:text-sm">
-                  {stat.label}
-                </dd>
-              </m.div>
-            ))}
-          </m.dl>
+            <dt className="sr-only">{stat.label}</dt>
+            <dd className="font-display text-3xl font-semibold text-brand">
+              <CountUp value={stat.value} />
+            </dd>
+            <dd className="mt-1 text-xs leading-snug text-text-secondary sm:text-sm">
+              {stat.label}
+            </dd>
+          </m.div>
+        ))}
+      </m.dl>
 
-          <MotionReveal delay={0.15} className="mt-8">
-            <Link href={`#${SECTION_IDS.projects}`} className="btn btn-outline">
-              {content.cta}
-              <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
-            </Link>
-          </MotionReveal>
-        </div>
+      <MotionReveal delay={0.15} className="mt-8">
+        <Link
+          href={`#${SECTION_IDS.projects}`}
+          className="btn btn-outline btn-sm"
+        >
+          {content.cta}
+          <ArrowRight className="btn-icon h-4 w-4" aria-hidden />
+        </Link>
+      </MotionReveal>
 
-        <div className="lg:col-span-7">
-          <MotionReveal>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-text-secondary">
-              {content.skillsTitle}
-            </h3>
-          </MotionReveal>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {content.groups.map((group, gi) => {
-              const Icon = GROUP_ICONS[group.id];
-              return (
-                <MotionReveal
-                  key={group.id}
-                  delay={gi * 0.05}
-                  className={group.id === "cloud" ? "sm:col-span-2" : undefined}
-                >
-                  <div className="card-glow group h-full p-5">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-muted text-brand transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
-                        <Icon
-                          className="h-[18px] w-[18px]"
-                          strokeWidth={1.75}
-                        />
-                      </span>
-                      <h4 className="font-display text-sm font-semibold text-foreground">
-                        {group.label}
-                      </h4>
-                    </div>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {group.skills.map((skill, si) => (
-                        <m.li
-                          key={skill.key}
-                          custom={si}
-                          initial="hidden"
-                          whileInView="visible"
-                          viewport={{ once: true, amount: 0.3 }}
-                          variants={chipCascade}
-                        >
-                          <TechChip label={skill.label} icons={skill.icons} />
-                        </m.li>
-                      ))}
-                    </ul>
-                  </div>
-                </MotionReveal>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <MotionReveal className="mt-14">
+        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-text-secondary">
+          {content.skillsTitle}
+        </h3>
+      </MotionReveal>
+      {/* One row per group: label beside its chips from sm, stacked on phones */}
+      <dl className="mt-4 divide-y divide-border/70 border-y border-border/70">
+        {content.groups.map((group) => {
+          const Icon = GROUP_ICONS[group.id];
+          return (
+            <div
+              key={group.id}
+              className="grid gap-3 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+            >
+              <dt className="flex items-start gap-2.5 pt-1 font-display text-sm font-semibold text-foreground">
+                <Icon
+                  className="mt-px h-4 w-4 shrink-0 text-brand"
+                  strokeWidth={1.75}
+                  aria-hidden
+                />
+                {group.label}
+              </dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {group.skills.map((skill, si) => (
+                    <m.li
+                      key={skill.key}
+                      custom={si}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.3 }}
+                      variants={chipCascade}
+                    >
+                      <TechChip label={skill.label} icons={skill.icons} />
+                    </m.li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
     </Section>
   );
 }

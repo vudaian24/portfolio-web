@@ -3,9 +3,8 @@ import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
 import EducationSection from "@/components/sections/EducationSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
-import HeroSection from "@/components/sections/HeroSection";
+import HeroSection, { HeroOverview } from "@/components/sections/HeroSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
-import ResumeSection from "@/components/sections/ResumeSection";
 import { SITE_URL, SOCIAL_LINKS } from "@/config/site";
 import { localizedUrl } from "@/lib/seo";
 
@@ -69,13 +68,26 @@ export default async function Home({ params }: Props) {
           __html: JSON.stringify(person).replace(/</g, "\\u003c"),
         }}
       />
-      <HeroSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <AboutSection />
-      <EducationSection />
-      <ResumeSection />
-      <ContactSection />
+      {/*
+        Split layout from lg: the identity column sticks to the viewport while
+        the sections scroll beside it. Below lg it stacks as one column.
+        data-split-layout lets <main> drop its navbar offset (the navbar is
+        hidden on the home page from lg).
+      */}
+      <div
+        data-split-layout
+        className="section-shell lg:grid lg:max-w-7xl lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 xl:gap-24"
+      >
+        <HeroSection />
+        <div className="min-w-0 lg:py-20">
+          <HeroOverview />
+          <ExperienceSection />
+          <ProjectsSection />
+          <AboutSection />
+          <EducationSection />
+          <ContactSection />
+        </div>
+      </div>
     </div>
   );
 }

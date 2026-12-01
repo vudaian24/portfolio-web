@@ -60,7 +60,7 @@ src/
     web-api/contact/     POST route: validates with zod, sends to Telegram
     web-api/health/      GET route: health check for probes, returns the app version
     robots.ts, sitemap.ts
-  components/            sections/, ui/, Navbar, Footer, and other shared components
+  components/            sections/, ui/, Navbar, and other shared components
   config/site.ts         site-level configuration
   i18n/                  next-intl routing, request config, navigation
   lib/                   contact schema, SEO and Open Graph helpers, utilities, animation helpers, types

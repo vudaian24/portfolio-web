@@ -13,7 +13,14 @@ interface Language {
   label: string;
 }
 
-export default function LanguageSelector() {
+type LanguageSelectorProps = {
+  /** "up" opens the menu above the button, for a button at the bottom of a column */
+  placement?: "down" | "up";
+};
+
+export default function LanguageSelector({
+  placement = "down",
+}: LanguageSelectorProps) {
   const t = useTranslations("Common.Languages");
   const locale = useLocale();
   const router = useRouter();
@@ -124,7 +131,12 @@ export default function LanguageSelector() {
           ref={listRef}
           id={listId}
           onKeyDown={onListKeyDown}
-          className="absolute right-0 top-full z-[60] mt-1.5 min-w-[11rem] rounded-xl border border-border bg-surface-elevated/95 py-1 shadow-lg backdrop-blur-md"
+          className={cn(
+            "absolute z-[60] min-w-[11rem] rounded-xl border border-border bg-surface-elevated/95 py-1 shadow-lg backdrop-blur-md",
+            placement === "up"
+              ? "bottom-full left-0 mb-1.5"
+              : "right-0 top-full mt-1.5",
+          )}
         >
           {languages.map((language) => (
             <li key={language.code}>
